@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure Imagination: Free Theatre &amp; Movement, Seattle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=Anton&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+
+/* ═══════════════════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════════════════ */
+:root {
+  --paper:        #F6EDDD;
+  --paper-deep:   #ECDDC2;
+  --paper-white:  #FBF6EC;
+  --ink:          #2A2233;
+  --ink-soft:     #5A4F60;
+  --ink-faint:    #8C8294;
+  --tomato:       #EE5A3C;
+  --marigold:     #F4A92B;
+  --spruce:       #16877A;
+  --bubblegum:    #E85C95;
+  --cornflower:   #4E6FD6;
+  --wash-tomato:  #FBD9CF;
+  --wash-marigold:#FBE7C0;
+  --wash-spruce:  #C6E2DC;
+  --wash-bubble:  #FAD4E4;
+  --wash-corn:    #D5DEF6;
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-marquee: 'Anton', sans-serif;
+  --font-body:    'Hanken Grotesk', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  --outline:       2.5px solid var(--ink);
+  --shadow-stamp:  3px 3px 0 var(--ink);
+  --shadow-card:   6px 6px 0 var(--ink);
+  --shadow-pop:    10px 10px 0 var(--ink);
+
+  --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+  --ease-out:    cubic-bezier(.2,0,.2,1);
+
+  --r-sm: 3px; --r-md: 6px; --r-lg: 12px; --r-pill: 999px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--spruce); }
+:focus-visible { outline: 3px solid var(--cornflower); outline-offset: 3px; }
+
+/* ── Grain overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999; opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPE HELPERS
+═══════════════════════════════════════════════════════════ */
+/* Anton — poster kickers, dates, ALL-CAPS marquee labels */
+.kicker {
+  font-family: var(--font-marquee);
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: inline-block;
+}
+.kicker-lg {
+  font-family: var(--font-marquee);
+  font-size: 18px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+/* Space Mono — metadata, ticket details */
+.mono { font-family: var(--font-mono); font-size: 12px; }
+h1,h2,h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 600; font-size: 15px;
+  padding: 12px 26px; border-radius: var(--r-pill);
+  border: var(--outline); cursor: pointer; text-decoration: none;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+  white-space: nowrap;
+}
+.btn:hover  { transform: translate(-1px,-1px); text-decoration: none; }
+.btn:active { transform: translate(3px,3px); }
+
+.btn-primary  { background: var(--tomato); color: var(--paper); box-shadow: var(--shadow-stamp); }
+.btn-primary:hover  { box-shadow: var(--shadow-card); color: var(--paper); }
+.btn-primary:active { box-shadow: none; }
+
+.btn-secondary { background: transparent; color: var(--ink); box-shadow: var(--shadow-stamp); }
+.btn-secondary:hover  { box-shadow: var(--shadow-card); color: var(--ink); }
+.btn-secondary:active { box-shadow: none; }
+
+.btn-ghost { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-stamp); }
+.btn-ghost:hover  { box-shadow: var(--shadow-card); color: var(--ink); }
+.btn-ghost:active { box-shadow: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   CHIP / TAG
+═══════════════════════════════════════════════════════════ */
+.chip {
+  display: inline-block;
+  font-family: var(--font-marquee);
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   WASHI TAPE UTILITY
+   A coloured tape strip pinning a card at a slight angle
+═══════════════════════════════════════════════════════════ */
+.tape::before {
+  content: '';
+  position: absolute;
+  top: -10px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+  width: 64px; height: 20px;
+  background: var(--tape-color, var(--marigold));
+  opacity: .82;
+  border-left: 1px solid rgba(0,0,0,.12);
+  border-right: 1px solid rgba(0,0,0,.12);
+  z-index: 2;
+}
+.tape-left::before  { left: 24px; transform: rotate(-2deg); }
+.tape-right::before { left: auto; right: 24px; transform: rotate(2deg); }
+
+/* ═══════════════════════════════════════════════════════════
+   HALFTONE BG UTILITY
+═══════════════════════════════════════════════════════════ */
+.halftone-bg {
+  background-image:
+    radial-gradient(circle, var(--halftone-color, var(--ink)) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+  opacity: .12;
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TORN-PAPER EDGE
+   Used as a bottom-edge on sections. SVG viewBox 1440x40.
+═══════════════════════════════════════════════════════════ */
+.torn-bottom {
+  position: relative;
+}
+.torn-bottom::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 38px;
+  background: var(--tear-fill, var(--paper));
+  clip-path: polygon(
+    0% 100%, 0% 60%, 1% 20%, 2.5% 55%, 4% 10%, 5.5% 45%, 7% 5%,
+    8.5% 50%, 10% 15%, 11.5% 60%, 13% 8%, 14.5% 52%, 16% 18%,
+    17.5% 65%, 19% 12%, 20.5% 48%, 22% 5%, 23.5% 55%, 25% 22%,
+    26.5% 62%, 28% 10%, 29.5% 50%, 31% 18%, 32.5% 58%, 34% 8%,
+    35.5% 45%, 37% 15%, 38.5% 52%, 40% 20%, 41.5% 60%, 43% 12%,
+    44.5% 48%, 46% 8%, 47.5% 55%, 49% 22%, 50.5% 62%, 52% 10%,
+    53.5% 50%, 55% 18%, 56.5% 58%, 58% 5%, 59.5% 45%, 61% 20%,
+    62.5% 60%, 64% 12%, 65.5% 52%, 67% 8%, 68.5% 48%, 70% 22%,
+    71.5% 65%, 73% 15%, 74.5% 55%, 76% 10%, 77.5% 50%, 79% 18%,
+    80.5% 62%, 82% 8%, 83.5% 45%, 85% 20%, 86.5% 60%, 88% 12%,
+    89.5% 52%, 91% 5%, 92.5% 48%, 94% 22%, 95.5% 58%, 97% 15%,
+    98.5% 50%, 100% 20%, 100% 100%
+  );
+  z-index: 4;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════════════ */
+.container {
+  width: 100%; max-width: 1160px;
+  margin: 0 auto; padding: 0 24px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════ */
+#nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper);
+  border-bottom: 2.5px solid var(--ink);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; max-width: 1160px; margin: 0 auto;
+}
+.nav-logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 22px;
+  letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo svg { flex-shrink: 0; }
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: var(--font-body); font-weight: 500; font-size: 15px;
+  color: var(--ink); text-decoration: none;
+  transition: color 120ms var(--ease-out);
+}
+.nav-links a:hover { color: var(--tomato); }
+.nav-toggle {
+  display: none; background: none; border: var(--outline);
+  border-radius: var(--r-md); padding: 6px 10px; cursor: pointer; font-size: 20px;
+}
+@media (max-width: 768px) {
+  .nav-toggle { display: flex; align-items: center; }
+  .nav-links, .nav-cta-wrap { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; gap: 16px;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--paper); border-bottom: 2.5px solid var(--ink);
+    padding: 20px 24px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════ */
+#hero { padding: 80px 0 96px; overflow: hidden; }
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+}
+
+/* Kicker — Anton */
+.hero-kicker {
+  font-family: var(--font-marquee);
+  font-size: 13px; letter-spacing: .12em;
+  color: var(--tomato); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-kicker::before {
+  content: ''; display: block;
+  width: 28px; height: 2.5px; background: var(--tomato);
+}
+
+.hero-headline {
+  font-size: clamp(44px, 6vw, 76px); font-weight: 800;
+  margin-bottom: 24px;
+}
+.hero-headline em {
+  font-style: italic; color: var(--tomato);
+  text-decoration: underline;
+  text-decoration-color: var(--tomato);
+  text-underline-offset: 4px;
+}
+.hero-body {
+  font-size: 18px; color: var(--ink-soft); max-width: 460px;
+  margin-bottom: 32px; line-height: 1.6;
+}
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ── Collage ── */
+.hero-collage {
+  position: relative; height: 560px;
+}
+/* snapshot-style polaroid frames */
+.collage-photo {
+  position: absolute;
+  background: white;
+  padding: 8px 8px 32px 8px;
+  border: var(--outline);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), z-index 0s;
+}
+.collage-photo:hover { box-shadow: var(--shadow-pop); z-index: 10; }
+.collage-photo:active { transform: var(--base-rot) translate(3px,3px) !important; box-shadow: var(--shadow-stamp) !important; }
+.collage-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.cp-1 { --base-rot: rotate(-2.5deg); width: 280px; height: 210px; top: 20px; left: 20px; transform: var(--base-rot); }
+.cp-2 { --base-rot: rotate(2deg);    width: 215px; height: 265px; top: 0;    right: 10px; transform: var(--base-rot); }
+.cp-3 { --base-rot: rotate(1.5deg);  width: 265px; height: 200px; bottom: 60px; left: 50px; transform: var(--base-rot); }
+.cp-1:hover { transform: rotate(-2.5deg) translate(-2px,-2px); }
+.cp-2:hover { transform: rotate(2deg)    translate(-2px,-2px); }
+.cp-3:hover { transform: rotate(1.5deg)  translate(-2px,-2px); }
+
+/* Washi tape on each collage photo */
+.cp-1::before { content: ''; position: absolute; top: -9px; left: 30px; width: 54px; height: 18px; background: var(--marigold); opacity: .85; transform: rotate(-1deg); z-index: 3; border-left: 1px solid rgba(0,0,0,.1); border-right: 1px solid rgba(0,0,0,.1); }
+.cp-2::before { content: ''; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(1.5deg); width: 54px; height: 18px; background: var(--bubblegum); opacity: .8; z-index: 3; }
+.cp-3::before { content: ''; position: absolute; top: -9px; right: 28px; width: 54px; height: 18px; background: var(--wash-spruce); border: 1.5px solid var(--spruce); opacity: .9; transform: rotate(-1.5deg); z-index: 3; }
+
+/* Pill labels */
+.collage-label {
+  position: absolute;
+  font-family: var(--font-marquee);
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: var(--r-pill);
+  border: var(--outline); box-shadow: var(--shadow-stamp);
+}
+.cl-1 { background: var(--tomato); color: var(--paper); bottom: 135px; right: 0; transform: rotate(-3deg); }
+.cl-2 { background: var(--marigold); color: var(--ink); bottom: 82px; right: 22px; transform: rotate(2deg); }
+
+/* SVG doodles */
+.doodle { position: absolute; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-collage { height: 360px; }
+  .cp-1 { width: 200px; height: 150px; }
+  .cp-2 { width: 160px; height: 200px; }
+  .cp-3 { width: 195px; height: 150px; bottom: 20px; }
+}
+@media (max-width: 480px) {
+  .hero-collage { height: 290px; }
+  .cp-1 { width: 155px; height: 120px; top: 10px; left: 8px; }
+  .cp-2 { width: 130px; height: 160px; right: 4px; }
+  .cp-3 { width: 155px; height: 120px; bottom: 15px; left: 30px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MARQUEE TICKER BAND (between hero and mission)
+═══════════════════════════════════════════════════════════ */
+.ticker-band {
+  background: var(--ink); color: var(--paper);
+  border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+  padding: 10px 0; overflow: hidden;
+  position: relative; z-index: 2;
+}
+.ticker-inner {
+  display: flex; gap: 48px; white-space: nowrap;
+  animation: ticker 22s linear infinite;
+}
+.ticker-inner span {
+  font-family: var(--font-marquee);
+  font-size: 14px; letter-spacing: .1em;
+  display: flex; align-items: center; gap: 16px; flex-shrink: 0;
+}
+.ticker-inner .star { color: var(--tomato); }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MISSION BAND
+═══════════════════════════════════════════════════════════ */
+#mission {
+  background: var(--ink); color: var(--paper);
+  padding: 96px 0;
+  position: relative; overflow: hidden;
+  --tear-fill: var(--ink);
+}
+/* halftone dots in mission bg */
+#mission .halftone-bg {
+  background-image: radial-gradient(circle, var(--paper) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: .06;
+}
+
+.mission-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start; position: relative; z-index: 1;
+}
+.mission-kicker {
+  font-family: var(--font-marquee);
+  font-size: 13px; letter-spacing: .12em;
+  color: var(--ink-faint); margin-bottom: 16px;
+}
+.mission-quote {
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(24px, 3vw, 38px); font-weight: 700;
+  color: var(--marigold); line-height: 1.2;
+  margin-bottom: 24px;
+}
+.mission-body { color: var(--paper-deep); font-size: 17px; line-height: 1.65; }
+
+/* Stat tiles */
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.stat-tile {
+  background: var(--paper-white); color: var(--ink);
+  border: var(--outline); border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  position: relative;
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.stat-tile:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-pop); }
+.stat-tile:active { transform: translate(3px,3px); box-shadow: none; }
+
+/* Washi tape on stat tiles */
+.stat-tile:nth-child(1)::before { content: ''; position: absolute; top: -8px; left: 16px; width: 46px; height: 16px; background: var(--tomato); opacity: .85; transform: rotate(-1deg); }
+.stat-tile:nth-child(2)::before { content: ''; position: absolute; top: -8px; right: 16px; width: 46px; height: 16px; background: var(--marigold); opacity: .85; transform: rotate(1.5deg); }
+.stat-tile:nth-child(3)::before { content: ''; position: absolute; top: -8px; left: 20px; width: 46px; height: 16px; background: var(--wash-spruce); border: 1.5px solid var(--spruce); opacity: .9; transform: rotate(-1.5deg); }
+.stat-tile:nth-child(4)::before { content: ''; position: absolute; top: -8px; right: 20px; width: 46px; height: 16px; background: var(--bubblegum); opacity: .75; transform: rotate(1deg); }
+
+.stat-number {
+  font-family: var(--font-marquee); font-size: 38px; line-height: 1;
+  color: var(--tomato); display: block; margin-bottom: 4px;
+}
+.stat-label {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--ink-soft); text-transform: uppercase; letter-spacing: .08em;
+}
+
+/* slight tilts on stat tiles */
+.stat-tile:nth-child(1) { transform: rotate(-.8deg); }
+.stat-tile:nth-child(2) { transform: rotate(.6deg); }
+.stat-tile:nth-child(3) { transform: rotate(-.5deg); }
+.stat-tile:nth-child(4) { transform: rotate(.9deg); }
+.stat-tile:hover { transform: rotate(0) translate(-2px,-2px); }
+
+@media (max-width: 768px) { .mission-inner { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════════════════════════════════
+   PROGRAMS — CLASS
+═══════════════════════════════════════════════════════════ */
+#programs {
+  padding: 96px 0;
+  position: relative; overflow: hidden;
+}
+/* subtle halftone in programs section */
+#programs .halftone-bg {
+  background-image: radial-gradient(circle, var(--ink) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: .04;
+}
+
+.programs-header { margin-bottom: 56px; position: relative; z-index: 1; }
+.programs-headline {
+  font-size: clamp(32px, 4vw, 52px); font-weight: 800;
+  margin: 12px 0 12px;
+}
+.programs-subhead { color: var(--ink-soft); max-width: 520px; }
+
+.programs-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 28px; position: relative; z-index: 1;
+  align-items: start;
+}
+.program-card {
+  background: var(--paper-white);
+  border: var(--outline); border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+  position: relative;
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.program-card:hover { transform: var(--card-tilt) translate(-2px,-2px); box-shadow: var(--shadow-pop); }
+.program-card:active { transform: var(--card-tilt) translate(3px,3px); box-shadow: none; }
+
+/* Each card tilts slightly + has tape */
+.program-card:nth-child(1) { --card-tilt: rotate(-.8deg); transform: rotate(-.8deg); --tape-bg: var(--wash-tomato); border-left: 4px solid var(--tomato); }
+.program-card:nth-child(2) { --card-tilt: rotate(.5deg);  transform: rotate(.5deg);  --tape-bg: var(--wash-marigold); border-left: 4px solid var(--marigold); }
+.program-card:nth-child(3) { --card-tilt: rotate(-.6deg); transform: rotate(-.6deg); --tape-bg: var(--wash-spruce); border-left: 4px solid var(--spruce); }
+
+/* Washi tape */
+.program-card::before {
+  content: '';
+  position: absolute; top: -9px; left: 50%;
+  transform: translateX(-50%) rotate(var(--tape-rot, -1.5deg));
+  width: 56px; height: 18px;
+  background: var(--tape-bg, var(--marigold));
+  opacity: .88; z-index: 2;
+  border-left: 1px solid rgba(0,0,0,.1); border-right: 1px solid rgba(0,0,0,.1);
+}
+.program-card:nth-child(1)::before { --tape-rot: -2deg; }
+.program-card:nth-child(2)::before { --tape-rot: 1.5deg; }
+.program-card:nth-child(3)::before { --tape-rot: -1deg; }
+
+.program-icon {
+  width: 56px; height: 56px;
+  border: var(--outline); border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-2deg);
+  transition: transform 150ms var(--ease-out);
+}
+.program-card:hover .program-icon { transform: rotate(0deg); }
+.program-card:nth-child(1) .program-icon { background: var(--wash-tomato); color: var(--tomato); }
+.program-card:nth-child(2) .program-icon { background: var(--wash-marigold); color: var(--ink); }
+.program-card:nth-child(3) .program-icon { background: var(--wash-spruce); color: var(--spruce); }
+
+.program-name {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  margin-bottom: 10px;
+}
+.program-body {
+  color: var(--ink-soft); font-size: 16px; line-height: 1.6;
+  margin-bottom: 20px;
+}
+.program-card:nth-child(1) .chip { background: var(--wash-tomato); }
+.program-card:nth-child(2) .chip { background: var(--wash-marigold); }
+.program-card:nth-child(3) .chip { background: var(--wash-spruce); }
+
+@media (max-width: 768px) { .programs-grid { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════════════════════════════════
+   COMMUNITY PHOTO STRIP
+═══════════════════════════════════════════════════════════ */
+#community {
+  background: var(--paper-deep);
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  padding: 80px 0;
+}
+.community-header { margin-bottom: 40px; }
+.community-headline {
+  font-size: clamp(28px, 3.5vw, 42px); font-weight: 800;
+  margin: 10px 0 8px;
+}
+.community-subhead { color: var(--ink-soft); }
+
+.photo-strip {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px; align-items: start;
+}
+.strip-photo {
+  background: white;
+  border: var(--outline); border-radius: var(--r-sm);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.strip-photo:hover { box-shadow: var(--shadow-pop); }
+.strip-photo:active { transform: translate(3px,3px); box-shadow: none; }
+.strip-photo:nth-child(1) { aspect-ratio: 16/10; }
+.strip-photo:nth-child(2) { aspect-ratio: 3/4; transform: rotate(.8deg); }
+.strip-photo:nth-child(3) { aspect-ratio: 3/4; transform: rotate(-.6deg); }
+.strip-photo:hover { transform: rotate(0) translate(-2px,-2px); }
+
+/* Washi tape on strip photos */
+.strip-photo::before {
+  content: '';
+  position: absolute; top: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 54px; height: 18px; z-index: 3;
+  opacity: .85;
+}
+.strip-photo:nth-child(1)::before { background: var(--tomato); transform: translateX(-50%) rotate(-1deg); }
+.strip-photo:nth-child(2)::before { background: var(--marigold); transform: translateX(-50%) rotate(1.5deg); }
+.strip-photo:nth-child(3)::before { background: var(--wash-spruce); border: 1.5px solid var(--spruce); transform: translateX(-50%) rotate(-1deg); }
+
+.strip-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 768px) {
+  .photo-strip { grid-template-columns: 1fr; }
+  .strip-photo:nth-child(1) { aspect-ratio: 4/3; }
+  .strip-photo:nth-child(2), .strip-photo:nth-child(3) { aspect-ratio: 4/3; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEAM
+═══════════════════════════════════════════════════════════ */
+#team {
+  padding: 96px 0;
+  position: relative; overflow: hidden;
+}
+#team .halftone-bg {
+  background-image: radial-gradient(circle, var(--ink) 1px, transparent 1px);
+  background-size: 16px 16px; opacity: .04;
+}
+/* Founders banner */
+.founders-banner {
+  position: relative; margin-bottom: 64px;
+  display: flex; justify-content: center; z-index: 1;
+}
+.founders-photo-wrap {
+  background: white; padding: 10px 10px 40px;
+  border: var(--outline); border-radius: var(--r-sm);
+  box-shadow: var(--shadow-pop);
+  transform: rotate(-.6deg);
+  max-width: 100%; width: 100%; position: relative;
+  transition: transform 200ms var(--ease-out);
+}
+.founders-photo-wrap::before {
+  content: ''; position: absolute; top: -10px; left: 50%;
+  transform: translateX(-50%) rotate(1deg);
+  width: 72px; height: 22px; background: var(--marigold);
+  opacity: .88; z-index: 2;
+  border-left: 1px solid rgba(0,0,0,.1); border-right: 1px solid rgba(0,0,0,.1);
+}
+.founders-photo-wrap:hover { transform: rotate(0); }
+.founders-photo-wrap img {
+  width: 100%; aspect-ratio: 4/3;
+  object-fit: cover; object-position: center 30%;
+  display: block; border: var(--outline); border-radius: 2px;
+}
+.founders-label {
+  position: absolute; bottom: -14px; right: 12px;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase;
+  background: var(--tomato); color: var(--paper);
+  padding: 5px 14px; border-radius: var(--r-pill);
+  border: var(--outline); box-shadow: var(--shadow-stamp);
+  transform: rotate(1.5deg); white-space: nowrap;
+}
+@media (max-width: 768px) { .founders-label { right: 16px; } }
+
+.team-header { margin-bottom: 56px; position: relative; z-index: 1; }
+.team-headline {
+  font-size: clamp(32px, 4vw, 52px); font-weight: 800; margin: 12px 0 12px;
+}
+.team-subhead { color: var(--ink-soft); max-width: 480px; }
+
+.team-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 36px; position: relative; z-index: 1; align-items: start;
+}
+.team-card {
+  background: var(--paper-white);
+  border: var(--outline); border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden; position: relative;
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+/* Tilt each card slightly */
+.team-card:nth-child(1) { transform: rotate(-.7deg); }
+.team-card:nth-child(2) { transform: rotate(.5deg); }
+.team-card:nth-child(3) { transform: rotate(-.4deg); }
+.team-card:hover { transform: rotate(0) translate(-2px,-2px); box-shadow: var(--shadow-pop); }
+.team-card:active { transform: rotate(0) translate(3px,3px); box-shadow: none; }
+
+/* Washi tape on team cards */
+.team-card::before {
+  content: '';
+  position: absolute; top: -9px;
+  width: 56px; height: 19px; z-index: 3; opacity: .87;
+}
+.team-card:nth-child(1)::before { left: 28px; background: var(--tomato); transform: rotate(-1.5deg); }
+.team-card:nth-child(2)::before { left: 50%; transform: translateX(-50%) rotate(1deg); background: var(--marigold); }
+.team-card:nth-child(3)::before { right: 28px; background: var(--bubblegum); transform: rotate(-1deg); opacity: .8; }
+
+/* Photo frame — cut-out treatment */
+.team-photo-wrap {
+  padding: 12px 12px 0;
+  position: relative;
+}
+.team-photo {
+  width: 100%; aspect-ratio: 3/4;
+  object-fit: cover; object-position: center top;
+  display: block;
+  border: var(--outline);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-stamp);
+}
+.team-info { padding: 16px 20px 24px; }
+.team-name {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  margin-bottom: 10px;
+}
+.team-bio { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+
+@media (max-width: 540px) {
+  .team-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EMAIL SIGNUP
+═══════════════════════════════════════════════════════════ */
+#signup {
+  background: var(--tomato);
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  padding: 96px 0;
+  position: relative; overflow: hidden;
+}
+#signup .halftone-bg {
+  background-image: radial-gradient(circle, var(--ink) 1.4px, transparent 1.4px);
+  background-size: 14px 14px; opacity: .1;
+}
+.signup-inner {
+  max-width: 580px; margin: 0 auto; text-align: center;
+  position: relative; z-index: 1;
+}
+.signup-kicker {
+  font-family: var(--font-marquee);
+  font-size: 13px; letter-spacing: .12em;
+  color: var(--wash-tomato); margin-bottom: 16px;
+}
+.signup-headline {
+  font-size: clamp(28px, 4vw, 48px); font-weight: 800;
+  color: var(--paper); margin-bottom: 12px;
+}
+.signup-subhead {
+  color: var(--wash-tomato); font-size: 17px; margin-bottom: 32px;
+}
+.signup-form { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.signup-input {
+  flex: 1; min-width: 220px;
+  padding: 12px 22px; border-radius: var(--r-pill);
+  border: var(--outline); background: var(--paper);
+  color: var(--ink); font-family: var(--font-body); font-size: 16px;
+  box-shadow: var(--shadow-stamp);
+}
+.signup-input:focus { outline: none; box-shadow: 0 0 0 3px var(--cornflower), var(--shadow-stamp); }
+.signup-input::placeholder { color: var(--ink-faint); }
+#signup-feedback {
+  margin-top: 16px; font-size: 14px;
+  font-family: var(--font-mono); color: var(--paper-white); min-height: 1.4em;
+}
+/* TODO: connect to Mailchimp or backend email service */
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+#footer {
+  background: var(--ink); color: var(--paper-deep);
+  padding: 48px 0;
+}
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+}
+.footer-logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 24px;
+  letter-spacing: -0.02em; color: var(--paper);
+  display: flex; align-items: center; gap: 10px;
+}
+.footer-tagline {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--ink-faint); margin-top: 4px;
+}
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a {
+  color: var(--ink-faint); font-size: 14px;
+  display: flex; align-items: center; gap: 6px;
+  transition: color 120ms;
+}
+.footer-links a:hover { color: var(--paper); text-decoration: none; }
+
+@media (max-width: 600px) { .footer-inner { flex-direction: column; align-items: flex-start; } }
+
+/* ── Accessibility ── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════ -->
+<header id="nav" role="banner">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="#" class="nav-logo">
+      <!-- Tri-mark: three equal wedges from centroid, one per founder -->
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Triangle vertices: A=top(24,3) B=bottom-left(3,44) C=bottom-right(45,44) -->
+        <!-- Centroid G=(24,30.3) -->
+        <!-- Tomato wedge: owns bottom side (B→C) -->
+        <path d="M24 30.3 L3 44 L45 44 Z" fill="#EE5A3C"/>
+        <!-- Marigold wedge: owns right side (C→A) -->
+        <path d="M24 30.3 L45 44 L24 3 Z" fill="#F4A92B"/>
+        <!-- Spruce wedge: owns left side (A→B) -->
+        <path d="M24 30.3 L24 3 L3 44 Z" fill="#16877A"/>
+        <!-- Cream hub at centroid -->
+        <circle cx="24" cy="30.3" r="4" fill="#F6EDDD"/>
+        <!-- Ink outline over whole triangle -->
+        <polygon points="24,3 3,44 45,44" fill="none" stroke="#2A2233" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Internal lines from centroid to vertices -->
+        <line x1="24" y1="30.3" x2="24" y2="3"  stroke="#2A2233" stroke-width="1.5"/>
+        <line x1="24" y1="30.3" x2="3"  y2="44" stroke="#2A2233" stroke-width="1.5"/>
+        <line x1="24" y1="30.3" x2="45" y2="44" stroke="#2A2233" stroke-width="1.5"/>
+      </svg>
+      Pure Imagination
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation"
+      onclick="this.nextElementSibling.classList.toggle('open')">
+      <i class="ph ph-list"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#mission">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#programs">CLASS</a></li>
+      <li><a href="#team">The team</a></li>
+    </ul>
+    <div class="nav-cta-wrap" style="margin-left:16px;">
+      <a href="#signup" class="btn btn-primary" style="font-size:14px;padding:10px 20px;">Get notified</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section id="hero" aria-labelledby="hero-headline">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Left: text -->
+      <div>
+        <div class="hero-kicker">SEATTLE &middot; COMING SOON</div>
+        <h1 class="hero-headline" id="hero-headline">
+          Theatre is for<br><em>every body.</em>
+        </h1>
+        <p class="hero-body">
+          Three working theatre artists building a free, community-first space for movement and theatre. No experience required. No audition needed.
+        </p>
+        <div class="hero-buttons">
+          <a href="#signup" class="btn btn-primary">Join the community</a>
+          <a href="#programs" class="btn btn-secondary">Learn about CLASS</a>
+        </div>
+      </div>
+
+      <!-- Right: photo collage -->
+      <div class="hero-collage" aria-hidden="true">
+
+        <div class="collage-photo cp-1">
+          <img src="rehearsal-group.jpg" alt="Group dance rehearsal in a black studio">
+        </div>
+        <div class="collage-photo cp-2">
+          <img src="class-singers.jpg" alt="Four performers singing at microphone stands during a CLASS rehearsal">
+        </div>
+        <div class="collage-photo cp-3">
+          <img src="class-jazz-rehearsal.jpg" alt="Group jazz dance rehearsal, performers reaching upward">
+        </div>
+
+        <!-- Pill labels -->
+        <span class="collage-label cl-1">saturday class</span>
+        <span class="collage-label cl-2">seattle, wa</span>
+
+        <!-- SVG doodles -->
+        <svg class="doodle" style="top:170px;left:285px;width:36px;height:36px;" viewBox="0 0 36 36" fill="none">
+          <path d="M3 18 Q9 3 18 18 Q27 33 33 18" stroke="#2A2233" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="doodle" style="bottom:195px;right:48px;width:44px;height:44px;" viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="22" r="18" stroke="#2A2233" stroke-width="2" stroke-dasharray="5 4"/>
+        </svg>
+        <svg class="doodle" style="top:36px;right:235px;width:22px;height:22px;" viewBox="0 0 22 22">
+          <path d="M11 1 L13.2 7.6 L20 7.6 L14.4 11.6 L16.6 18.2 L11 14.2 L5.4 18.2 L7.6 11.6 L2 7.6 L8.8 7.6 Z"
+            fill="#EE5A3C" stroke="#2A2233" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <!-- small cross doodle -->
+        <svg class="doodle" style="bottom:30px;right:200px;width:20px;height:20px;" viewBox="0 0 20 20" fill="none">
+          <line x1="10" y1="2" x2="10" y2="18" stroke="#2A2233" stroke-width="2" stroke-linecap="round"/>
+          <line x1="2" y1="10" x2="18" y2="10" stroke="#2A2233" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     TICKER BAND
+══════════════════════════════════════════════════════ -->
+<div class="ticker-band" aria-hidden="true">
+  <div class="ticker-inner">
+    <!-- duplicated for seamless loop -->
+    <span><span class="star">★</span> FREE, ALWAYS</span>
+    <span><span class="star">★</span> MOVEMENT &amp; THEATRE</span>
+    <span><span class="star">★</span> SATURDAY CLASS</span>
+    <span><span class="star">★</span> SEATTLE, WA</span>
+    <span><span class="star">★</span> ALL LEVELS WELCOME</span>
+    <span><span class="star">★</span> NO EXPERIENCE NEEDED</span>
+    <span><span class="star">★</span> COMING SOON</span>
+    <span><span class="star">★</span> FREE, ALWAYS</span>
+    <span><span class="star">★</span> MOVEMENT &amp; THEATRE</span>
+    <span><span class="star">★</span> SATURDAY CLASS</span>
+    <span><span class="star">★</span> SEATTLE, WA</span>
+    <span><span class="star">★</span> ALL LEVELS WELCOME</span>
+    <span><span class="star">★</span> NO EXPERIENCE NEEDED</span>
+    <span><span class="star">★</span> COMING SOON</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MISSION
+══════════════════════════════════════════════════════ -->
+<section id="mission" aria-labelledby="mission-quote">
+  <div class="halftone-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="mission-inner">
+
+      <div>
+        <div class="mission-kicker">OUR MISSION</div>
+        <blockquote class="mission-quote" id="mission-quote">
+          "We got tired of spaces that made people feel like they didn't belong."
+        </blockquote>
+        <p class="mission-body">
+          Pure Imagination is built on the belief that movement and theatre are for everyone, not just trained performers. We're creating the kind of free, joyful, community space we always wished existed when we were starting out.
+        </p>
+      </div>
+
+      <div class="stats-grid" role="list" aria-label="Quick facts">
+        <div class="stat-tile" role="listitem">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Free, always</span>
+        </div>
+        <div class="stat-tile" role="listitem">
+          <span class="stat-number">All</span>
+          <span class="stat-label">Levels welcome</span>
+        </div>
+        <div class="stat-tile" role="listitem">
+          <span class="stat-number">3 hrs</span>
+          <span class="stat-label">Every saturday</span>
+        </div>
+        <div class="stat-tile" role="listitem">
+          <span class="stat-number" style="font-size:24px;margin-top:6px;">Seattle</span>
+          <span class="stat-label">Coming soon</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     PROGRAMS — CLASS
+══════════════════════════════════════════════════════ -->
+<section id="programs" aria-labelledby="programs-headline">
+  <div class="halftone-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="programs-header">
+      <div class="kicker">PROGRAMS</div>
+      <h2 class="programs-headline" id="programs-headline">
+        CLASS: Community Learning<br>and Social Space
+      </h2>
+      <p class="programs-subhead">Our flagship free programming, open to all. No experience needed. Just show up.</p>
+    </div>
+
+    <div class="programs-grid">
+
+      <article class="program-card">
+        <div class="program-icon">
+          <!-- Running figure / movement -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="2.2" fill="currentColor" stroke="none"/>
+            <path d="M15 8.5 L11 14 L7 18"/>
+            <path d="M15 8.5 L18 13 L22 15"/>
+            <path d="M11 14 L13 20 L10 26"/>
+            <path d="M13 20 L17 24"/>
+          </svg>
+        </div>
+        <h3 class="program-name">Movement for All</h3>
+        <p class="program-body">Three hours of tap, jazz, ballet, heels, and movement. Led by working artists, open to every body, every week.</p>
+        <span class="chip">FREE &middot; WEEKLY</span>
+      </article>
+
+      <article class="program-card">
+        <div class="program-icon">
+          <!-- Microphone / workshop -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="3" width="8" height="13" rx="4"/>
+            <path d="M6 14a8 8 0 0 0 16 0"/>
+            <line x1="14" y1="22" x2="14" y2="26"/>
+            <line x1="10" y1="26" x2="18" y2="26"/>
+          </svg>
+        </div>
+        <h3 class="program-name">The Workshop</h3>
+        <p class="program-body">Songs, monologues, scenes. A space to take creative risks without judgment. Not a class. A room.</p>
+        <span class="chip">FREE &middot; MONTHLY</span>
+      </article>
+
+      <article class="program-card">
+        <div class="program-icon">
+          <!-- Theatre mask / behind the curtain -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6 C4 6 8 4 14 4 C20 4 24 6 24 6 L23 17 C23 21 19 24 14 24 C9 24 5 21 5 17 Z"/>
+            <path d="M9 13 Q10.5 15 12 13" stroke-width="1.8"/>
+            <path d="M16 13 Q17.5 15 19 13" stroke-width="1.8"/>
+            <path d="M10 10 Q11 8.5 12 10"/>
+            <path d="M16 10 Q17 8.5 18 10"/>
+          </svg>
+        </div>
+        <h3 class="program-name">Behind the Curtain</h3>
+        <p class="program-body">The real stuff. Auditions, finances, swinging, working actor life. Everything they don't teach you in school.</p>
+        <span class="chip">FREE &middot; SEASONAL</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     COMMUNITY PHOTO STRIP
+══════════════════════════════════════════════════════ -->
+<section id="community" aria-labelledby="community-headline">
+  <div class="container">
+    <div class="community-header">
+      <div class="kicker">FROM THE COMMUNITY</div>
+      <h2 class="community-headline" id="community-headline">See you on the floor.</h2>
+      <p class="community-subhead">This is what CLASS looks like in the wild.</p>
+    </div>
+    <div class="photo-strip">
+      <div class="strip-photo">
+        <img src="rehearsal-group.jpg" alt="Large group dance rehearsal in a black studio, full CLASS session in motion">
+      </div>
+      <div class="strip-photo">
+        <img src="tap-class.jpg" alt="Tap class in studio, four people in tap shoes mid-combination">
+      </div>
+      <div class="strip-photo">
+        <img src="class-stage-group.jpg" alt="Group of performers on stage viewed from behind, facing the empty house">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     TEAM
+══════════════════════════════════════════════════════ -->
+<section id="team" aria-labelledby="team-headline">
+  <div class="halftone-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="team-header">
+      <div class="kicker">THE TEAM</div>
+      <h2 class="team-headline" id="team-headline">Three friends. One vision.</h2>
+      <p class="team-subhead">We've been dreaming about building this since college. Now we're building it.</p>
+    </div>
+
+    <!-- Founders banner photo -->
+    <div class="founders-banner" aria-hidden="false">
+      <div class="founders-photo-wrap">
+        <img src="founders-staircase.jpg"
+          alt="Nicholas, Kable, and Savannah, the three founders of Pure Imagination, on a stage set staircase">
+      </div>
+      <span class="founders-label">Nicholas &middot; Kable &middot; Savannah</span>
+    </div>
+
+    <div class="team-grid">
+
+      <article class="team-card">
+        <div class="team-photo-wrap">
+          <img class="team-photo" src="nicholas-stage.jpg"
+            alt="Nicholas Main on stage in a grand ornate theatre, arms open wide">
+        </div>
+        <div class="team-info">
+          <h3 class="team-name">Nicholas Main</h3>
+          <p class="team-bio">Nicholas specializes in choreography for every body. Making movement joyful and accessible for performers at every level. He's the ops brain and the tap shoes behind Pure Imagination.</p>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo-wrap">
+          <img class="team-photo" src="kable-cohan.jpg"
+            alt="Kable Barnhart at the George M. Cohan statue in Times Square, New York">
+        </div>
+        <div class="team-info">
+          <h3 class="team-name">Kable Barnhart</h3>
+          <p class="team-bio">Kable builds community from the inside out. Creating in-person spaces where people feel free to move, experiment, and belong without judgment.</p>
+        </div>
+      </article>
+
+      <article class="team-card">
+        <div class="team-photo-wrap">
+          <img class="team-photo" src="savannah-portrait.jpg"
+            alt="Savannah Brady in a black dress and sunglasses against a white background">
+        </div>
+        <div class="team-info">
+          <h3 class="team-name">Savannah Brady</h3>
+          <p class="team-bio">Savannah is a working actress who believes in radical transparency about life in the industry. She brings her whole self: the craft, the hustle, and the receipts.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     EMAIL SIGNUP
+══════════════════════════════════════════════════════ -->
+<section id="signup" aria-labelledby="signup-headline">
+  <div class="halftone-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="signup-inner">
+      <div class="signup-kicker">NOW BOOKING &middot; SEATTLE</div>
+      <h2 class="signup-headline" id="signup-headline">Saturday Class is coming to Seattle.</h2>
+      <p class="signup-subhead">Be the first to know when we launch. Dates, location, and how to show up.</p>
+      <!-- TODO: connect to Mailchimp or backend email service -->
+      <form class="signup-form" onsubmit="handleSignup(event)" novalidate>
+        <label for="email-input" class="sr-only">Email address</label>
+        <input id="email-input" class="signup-input" type="email" name="email"
+          placeholder="your@email.com" required autocomplete="email">
+        <button type="submit" class="btn btn-ghost">Notify me</button>
+      </form>
+      <p id="signup-feedback"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 30.3 L3 44 L45 44 Z" fill="#EE5A3C"/>
+            <path d="M24 30.3 L45 44 L24 3 Z" fill="#F4A92B"/>
+            <path d="M24 30.3 L24 3 L3 44 Z" fill="#16877A"/>
+            <circle cx="24" cy="30.3" r="4" fill="#F6EDDD"/>
+            <polygon points="24,3 3,44 45,44" fill="none" stroke="#2A2233" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="24" y1="30.3" x2="24" y2="3"  stroke="#2A2233" stroke-width="1.5"/>
+            <line x1="24" y1="30.3" x2="3"  y2="44" stroke="#2A2233" stroke-width="1.5"/>
+            <line x1="24" y1="30.3" x2="45" y2="44" stroke="#2A2233" stroke-width="1.5"/>
+          </svg>
+          Pure Imagination
+        </div>
+        <div class="footer-tagline">Seattle, WA &middot; Free, community-first theatre arts</div>
+      </div>
+      <ul class="footer-links" aria-label="Footer links">
+        <li>
+          <!-- TODO: replace with real Instagram URL -->
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Pure Imagination on Instagram">
+            <i class="ph ph-instagram-logo"></i> Instagram
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSignup(e) {
+    e.preventDefault();
+    const input = document.getElementById('email-input');
+    const fb = document.getElementById('signup-feedback');
+    if (!input.value || !input.validity.valid) {
+      fb.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    // TODO: submit to Mailchimp or backend
+    fb.textContent = "You're on the list. We'll see you on the floor.";
+    input.value = '';
+  }
+</script>
+
+</body>
+</html>
