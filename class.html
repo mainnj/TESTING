@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLASS — Pure Imagination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=Anton&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+:root {
+  --paper:#F6EDDD;--paper-deep:#ECDDC2;--paper-white:#FBF6EC;
+  --ink:#2A2233;--ink-soft:#5A4F60;--ink-faint:#8C8294;
+  --tomato:#EE5A3C;--marigold:#F4A92B;--spruce:#16877A;--bubblegum:#E85C95;--cornflower:#4E6FD6;
+  --wash-tomato:#FBD9CF;--wash-marigold:#FBE7C0;--wash-spruce:#C6E2DC;--wash-bubble:#FAD4E4;--wash-corn:#D5DEF6;
+  --font-display:'Bricolage Grotesque',sans-serif;--font-marquee:'Anton',sans-serif;
+  --font-body:'Hanken Grotesk',sans-serif;--font-mono:'Space Mono',monospace;
+  --outline:2.5px solid var(--ink);
+  --shadow-stamp:3px 3px 0 var(--ink);--shadow-card:6px 6px 0 var(--ink);--shadow-pop:10px 10px 0 var(--ink);
+  --ease-out:cubic-bezier(.2,0,.2,1);--r-md:6px;--r-pill:999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{color:var(--spruce);}
+:focus-visible{outline:3px solid var(--cornflower);outline-offset:3px;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-0.02em;line-height:1.1;}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:15px;padding:12px 26px;border-radius:var(--r-pill);border:var(--outline);cursor:pointer;text-decoration:none;transition:transform 140ms var(--ease-out),box-shadow 140ms var(--ease-out);white-space:nowrap;}
+.btn:hover{transform:translate(-1px,-1px);text-decoration:none;}.btn:active{transform:translate(3px,3px);}
+.btn-primary{background:var(--tomato);color:var(--paper);box-shadow:var(--shadow-stamp);}
+.btn-primary:hover{box-shadow:var(--shadow-card);color:var(--paper);}.btn-primary:active{box-shadow:none;}
+
+/* NAV */
+#nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:2.5px solid var(--ink);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1160px;margin:0 auto;}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.nav-links a{font-family:var(--font-body);font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;transition:color 120ms;}
+.nav-links a:hover,.nav-links a.active{color:var(--tomato);}
+.nav-toggle{display:none;background:none;border:var(--outline);border-radius:var(--r-md);padding:6px 10px;cursor:pointer;font-size:20px;}
+@media(max-width:768px){.nav-toggle{display:flex;align-items:center;}.nav-links,.nav-cta-wrap{display:none;}
+  .nav-links.open{display:flex;flex-direction:column;gap:16px;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:2.5px solid var(--ink);padding:20px 24px;}}
+
+/* TICKER */
+.ticker-band{background:var(--spruce);color:var(--paper);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:10px 0;overflow:hidden;}
+.ticker-inner{display:flex;gap:48px;white-space:nowrap;animation:ticker 24s linear infinite;}
+.ticker-inner span{font-family:var(--font-marquee);font-size:14px;letter-spacing:.1em;display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.ticker-inner .star{color:var(--marigold);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* PAGE HEAD */
+.page-head{padding:64px 0 48px;background:var(--paper);position:relative;}
+.page-head-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+@media(max-width:700px){.page-head-inner{grid-template-columns:1fr;gap:32px;}}
+.page-head h1{font-size:clamp(40px,6vw,80px);font-weight:800;margin-bottom:16px;}
+.page-head p{font-size:19px;color:var(--ink-soft);line-height:1.6;max-width:480px;}
+.head-image{position:relative;border:var(--outline);border-radius:8px;box-shadow:var(--shadow-card);overflow:hidden;aspect-ratio:4/3;transform:rotate(1.2deg);}
+.head-image img{width:100%;height:100%;object-fit:cover;}
+.head-image-tape{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:60px;height:18px;background:var(--marigold);opacity:.9;z-index:2;border-left:1px solid rgba(0,0,0,.1);border-right:1px solid rgba(0,0,0,.1);}
+
+/* PROGRAMS SECTION */
+.section{padding:80px 0;}
+.section-kicker{font-family:var(--font-marquee);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:12px;}
+.section-head{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:16px;}
+.section-sub{font-size:18px;color:var(--ink-soft);max-width:560px;line-height:1.6;margin-bottom:48px;}
+
+/* PROGRAM CARDS */
+.program-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+@media(max-width:640px){.program-grid{grid-template-columns:1fr;}}
+
+.prog-card{background:var(--paper-white);border:var(--outline);border-radius:8px;box-shadow:var(--shadow-card);overflow:hidden;position:relative;transition:transform 150ms var(--ease-out),box-shadow 150ms var(--ease-out);}
+.prog-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-pop);}
+.prog-card:active{transform:translate(3px,3px);box-shadow:none;}
+.prog-card::before{content:'';position:absolute;top:-9px;left:40px;width:52px;height:18px;opacity:.85;z-index:2;border-left:1px solid rgba(0,0,0,.1);border-right:1px solid rgba(0,0,0,.1);}
+.prog-card:nth-child(1){transform:rotate(-.6deg);}.prog-card:nth-child(1)::before{background:var(--bubblegum);}
+.prog-card:nth-child(2){transform:rotate(.5deg);}.prog-card:nth-child(2)::before{background:var(--marigold);}
+.prog-card:nth-child(3){transform:rotate(-.4deg);}.prog-card:nth-child(3)::before{background:var(--spruce);}
+.prog-card:nth-child(4){transform:rotate(.7deg);}.prog-card:nth-child(4)::before{background:var(--cornflower);}
+.prog-card:hover{transform:rotate(0) translate(-2px,-2px);}
+.prog-header{height:100px;display:flex;align-items:center;justify-content:center;border-bottom:var(--outline);}
+.prog-icon{font-size:44px;}
+.prog-body{padding:20px 22px 24px;}
+.prog-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.prog-title{font-family:var(--font-display);font-weight:800;font-size:26px;margin-bottom:10px;}
+.prog-desc{font-size:15px;color:var(--ink-soft);line-height:1.55;margin-bottom:16px;}
+.prog-meta{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);}
+.prog-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-marquee);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:var(--r-pill);border:1.5px solid var(--ink);margin-top:12px;}
+
+/* HOW IT WORKS */
+.how-section{background:var(--paper-deep);border-top:var(--outline);border-bottom:var(--outline);padding:80px 0;position:relative;}
+.how-section::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.04;
+  background-image:radial-gradient(circle,var(--ink) 1px,transparent 1px);background-size:18px 18px;}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;}
+@media(max-width:640px){.steps-grid{grid-template-columns:1fr;}}
+.step-card{background:var(--paper-white);border:var(--outline);border-radius:6px;box-shadow:var(--shadow-stamp);padding:28px 24px;position:relative;}
+.step-num{font-family:var(--font-marquee);font-size:48px;line-height:1;color:var(--tomato);margin-bottom:12px;}
+.step-title{font-family:var(--font-display);font-weight:800;font-size:22px;margin-bottom:8px;}
+.step-desc{font-size:15px;color:var(--ink-soft);line-height:1.55;}
+.step-card:nth-child(1){transform:rotate(-.5deg);}
+.step-card:nth-child(2){transform:rotate(.4deg);}
+.step-card:nth-child(3){transform:rotate(-.3deg);}
+
+/* PITCH BAND */
+.pitch-band{background:var(--tomato);border-top:var(--outline);border-bottom:var(--outline);padding:64px 0;}
+.pitch-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.pitch-text h2{font-size:clamp(28px,4vw,44px);font-weight:800;color:var(--paper);margin-bottom:8px;}
+.pitch-text p{font-size:17px;color:rgba(251,246,236,.85);max-width:480px;}
+.pitch-cta{background:var(--paper);color:var(--tomato);border:2.5px solid var(--paper);box-shadow:var(--shadow-stamp);font-family:var(--font-body);font-weight:700;font-size:16px;padding:14px 32px;border-radius:var(--r-pill);cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform 140ms,box-shadow 140ms;}
+.pitch-cta:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-pop);color:var(--tomato);}
+.pitch-cta:active{transform:translate(3px,3px);box-shadow:none;}
+
+/* SCHEDULE SECTION */
+.schedule-section{padding:80px 0;}
+.schedule-list{display:flex;flex-direction:column;gap:16px;margin-top:40px;}
+.sched-row{background:var(--paper-white);border:var(--outline);border-radius:6px;box-shadow:var(--shadow-stamp);padding:20px 24px;display:flex;align-items:center;gap:20px;transition:transform 140ms,box-shadow 140ms;}
+.sched-row:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-card);}
+.sched-dot{width:48px;height:48px;border-radius:50%;border:var(--outline);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;}
+.sched-info{flex:1;}
+.sched-name{font-family:var(--font-display);font-weight:700;font-size:20px;margin-bottom:3px;}
+.sched-when{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.sched-note{font-size:14px;color:var(--ink-faint);margin-top:2px;}
+.sched-cost{font-family:var(--font-mono);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;flex:none;}
+
+/* SIGNUP */
+.signup-section{background:var(--paper-deep);border-top:var(--outline);padding:80px 0;position:relative;}
+.signup-section::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.04;
+  background-image:radial-gradient(circle,var(--ink) 1px,transparent 1px);background-size:18px 18px;}
+.signup-inner{max-width:560px;}
+.signup-inner h2{font-size:clamp(28px,4vw,44px);font-weight:800;margin-bottom:12px;}
+.signup-inner p{font-size:17px;color:var(--ink-soft);margin-bottom:32px;}
+.signup-form{display:flex;gap:12px;flex-wrap:wrap;}
+.signup-input{flex:1;min-width:220px;border:var(--outline);border-radius:var(--r-pill);background:var(--paper-white);font-family:var(--font-body);font-size:15px;padding:13px 20px;color:var(--ink);outline:none;}
+.signup-input:focus{outline:3px solid var(--cornflower);outline-offset:2px;}
+.signup-btn{background:var(--spruce);color:var(--paper);border:var(--outline);border-radius:var(--r-pill);padding:13px 28px;font-family:var(--font-body);font-weight:600;font-size:15px;cursor:pointer;box-shadow:var(--shadow-stamp);transition:transform 140ms,box-shadow 140ms;white-space:nowrap;}
+.signup-btn:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow-card);}
+.signup-btn:active{transform:translate(3px,3px);box-shadow:none;}
+
+/* FOOTER */
+#footer{background:var(--ink);color:var(--paper-deep);padding:48px 0;margin-top:0;border-top:2.5px solid var(--ink);}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+.footer-logo{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.02em;color:var(--paper);display:flex;align-items:center;gap:10px;}
+.footer-tagline{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:4px;}
+.footer-links{display:flex;gap:24px;list-style:none;}
+.footer-links a{color:var(--ink-faint);font-size:14px;display:flex;align-items:center;gap:6px;transition:color 120ms;}
+.footer-links a:hover{color:var(--paper);text-decoration:none;}
+@media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start;}}
+
+/* CALENDAR */
+.cal-col{background:var(--paper-white);border:var(--outline);border-radius:8px;box-shadow:var(--shadow-stamp);overflow:hidden;}
+.cal-col:nth-child(1){transform:rotate(-.4deg);}
+.cal-col:nth-child(2){transform:rotate(.3deg);}
+.cal-col:nth-child(3){transform:rotate(-.3deg);}
+.cal-col:nth-child(4){transform:rotate(.4deg);}
+.cal-date{padding:14px 16px;border-bottom:var(--outline);background:var(--paper-deep);}
+.cal-date-day{font-family:var(--font-marquee);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+.cal-date-num{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1;margin-top:2px;}
+.cal-slot{padding:12px 14px;border-bottom:1.5px solid var(--ink);display:flex;flex-direction:column;gap:3px;}
+.cal-slot:last-child{border-bottom:none;}
+.cal-time{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);}
+.cal-class{font-family:var(--font-display);font-weight:700;font-size:14px;line-height:1.2;}
+.cal-topic{font-size:12px;color:var(--ink-soft);}
+@media(max-width:700px){#cal-grid{grid-template-columns:repeat(2,1fr)!important;}}
+@media(max-width:400px){#cal-grid{grid-template-columns:1fr!important;}}
+  </style>
+</head>
+<body>
+
+<header id="nav" role="banner">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <img src="icons/tri-mark.svg" width="32" height="32" alt="" aria-hidden="true">
+      Pure Imagination
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="this.nextElementSibling.classList.toggle('open')"><i class="ph ph-list"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html#mission">About</a></li>
+      <li><a href="season.html">Season</a></li>
+      <li><a href="class.html" class="active">CLASS</a></li>
+      <li><a href="index.html#team">The team</a></li>
+      <li><a href="donate.html">Donate</a></li>
+    </ul>
+    <div class="nav-cta-wrap" style="margin-left:16px;">
+      <a href="#signup" class="btn btn-primary" style="font-size:14px;padding:10px 20px;">Get notified</a>
+    </div>
+  </nav>
+</header>
+
+<div class="ticker-band" aria-hidden="true">
+  <div class="ticker-inner">
+    <span><span class="star">★</span> CLASSES &amp; WORKSHOPS</span>
+    <span><span class="star">★</span> ALL SKILL LEVELS</span>
+    <span><span class="star">★</span> ALL AGES</span>
+    <span><span class="star">★</span> PAY WHAT YOU CAN</span>
+    <span><span class="star">★</span> BALLARD, SEATTLE</span>
+    <span><span class="star">★</span> COMMUNITY TAUGHT</span>
+    <span><span class="star">★</span> CLASSES &amp; WORKSHOPS</span>
+    <span><span class="star">★</span> ALL SKILL LEVELS</span>
+    <span><span class="star">★</span> ALL AGES</span>
+    <span><span class="star">★</span> PAY WHAT YOU CAN</span>
+    <span><span class="star">★</span> BALLARD, SEATTLE</span>
+    <span><span class="star">★</span> COMMUNITY TAUGHT</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- PAGE HEAD -->
+  <div class="container" style="padding-top:64px;padding-bottom:64px;">
+    <div class="page-head-inner">
+      <div>
+        <span class="section-kicker">Pure Imagination CLASS</span>
+        <h1 style="font-size:clamp(40px,6vw,80px);font-weight:800;margin-bottom:16px;letter-spacing:-0.02em;">Show up.<br>Learn something.<br>That's it.</h1>
+        <p style="font-size:19px;color:var(--ink-soft);line-height:1.6;max-width:480px;">CLASS is our ongoing program of workshops and community sessions. Every Saturday, 9am–12pm. All skill levels. Always free.</p>
+      </div>
+      <div class="head-image">
+        <div class="head-image-tape"></div>
+        <img src="class-singers.jpg" alt="Performers at microphone stands">
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAMS -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <span class="section-kicker">The four programs</span>
+      <h2 class="section-head">What we run</h2>
+      <p class="section-sub">All classes are free. All on Saturdays, 9am–12pm, rotating each week. Pick the one that sounds least scary. Or try all of them.</p>
+
+      <div class="program-grid">
+
+        <!-- Movement for All -->
+        <div class="prog-card">
+          <div class="prog-header" style="background:var(--wash-bubble);"><img src="icons/movement.svg" width="44" height="44" alt="" aria-hidden="true" style="opacity:.75;"></div>
+          <div class="prog-body">
+            <div class="prog-label" style="color:var(--bubblegum);">Movement</div>
+            <h3 class="prog-title">Movement for All</h3>
+            <p class="prog-desc">No technique required. We move, we stretch, we experiment. This is the class where you don't have to know what you're doing.</p>
+            <div class="prog-meta">Saturdays · 10am · All ages</div>
+            <span class="prog-chip" style="background:var(--wash-bubble);">Free</span>
+          </div>
+        </div>
+
+        <!-- The Workshop -->
+        <div class="prog-card">
+          <div class="prog-header" style="background:var(--wash-marigold);"><img src="icons/song.svg" width="44" height="44" alt="" aria-hidden="true" style="opacity:.75;"></div>
+          <div class="prog-body">
+            <div class="prog-label" style="color:var(--marigold);">Performance</div>
+            <h3 class="prog-title">The Workshop</h3>
+            <p class="prog-desc">Improv, scene work, presence. Equal parts studio class and group therapy. Especially good if you're nervous.</p>
+            <div class="prog-meta">Saturdays · 11am · All ages</div>
+            <span class="prog-chip" style="background:var(--wash-marigold);">Free</span>
+          </div>
+        </div>
+
+        <!-- Behind the Curtain -->
+        <div class="prog-card">
+          <div class="prog-header" style="background:var(--wash-spruce);"><img src="icons/theatre.svg" width="44" height="44" alt="" aria-hidden="true" style="opacity:.75;"></div>
+          <div class="prog-body">
+            <div class="prog-label" style="color:var(--spruce);">Technical</div>
+            <h3 class="prog-title">Behind the Curtain</h3>
+            <p class="prog-desc">Build the set, hang the lights, run the board. Learn what it actually takes to put a show up.</p>
+            <div class="prog-meta">Saturdays · 9am · All ages</div>
+            <span class="prog-chip" style="background:var(--wash-spruce);">Free</span>
+          </div>
+        </div>
+
+        <!-- Open Floor -->
+        <div class="prog-card">
+          <div class="prog-header" style="background:var(--wash-corn);"><img src="icons/community.svg" width="44" height="44" alt="" aria-hidden="true" style="opacity:.75;"></div>
+          <div class="prog-body">
+            <div class="prog-label" style="color:var(--cornflower);">Community</div>
+            <h3 class="prog-title">Open Floor</h3>
+            <p class="prog-desc">Got something to share? Pitch your idea. We vet, schedule, and produce it. You bring yourself and your thing.</p>
+            <div class="prog-meta">Saturdays · Rotating · Community taught</div>
+            <span class="prog-chip" style="background:var(--wash-corn);">Free &middot; By community</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--outline);border-bottom:var(--outline);">
+    <div style="aspect-ratio:4/3;overflow:hidden;border-right:var(--outline);">
+      <img src="class-jazz-rehearsal.jpg" alt="Jazz rehearsal" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div style="aspect-ratio:4/3;overflow:hidden;border-right:var(--outline);">
+      <img src="class-singers.jpg" alt="Singers at microphones" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <div style="aspect-ratio:4/3;overflow:hidden;">
+      <img src="class-stage-group.jpg" alt="Group on stage" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <span class="section-kicker">How it works</span>
+      <h2 class="section-head">Simple on purpose</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Check the schedule</h3>
+          <p class="step-desc">Classes rotate each Saturday, 9am–12pm. See what's up next and register online in about 30 seconds.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Register or just walk in</h3>
+          <p class="step-desc">Registration is simple and helps us plan. But if you didn't get around to it, walk in anyway. If there's room, you're in.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Always free</h3>
+          <p class="step-desc">Every CLASS session is free. No drop-in fee, no membership, no catch. Money should never be the reason you don't come.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING UP CALENDAR -->
+  <section style="padding:80px 0;background:var(--paper);">
+    <div class="container">
+      <span class="section-kicker">Coming up</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(28px,4vw,48px);letter-spacing:-0.02em;margin-bottom:8px;">Next four Saturdays</h2>
+      <p style="font-size:16px;color:var(--ink-soft);margin-bottom:40px;">All sessions 9am–12pm · Free · Walk-ins welcome</p>
+      <div id="cal-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;"></div>
+      <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:20px;letter-spacing:.05em;">REGISTRATION LINK COMING SOON &middot; WALK-INS ALWAYS WELCOME</p>
+    </div>
+  </section>
+
+  <!-- OPEN FLOOR PITCH -->
+  <div class="pitch-band">
+    <div class="container">
+      <div class="pitch-inner">
+        <div class="pitch-text">
+          <h2>Have something to teach?</h2>
+          <p>Open Floor is for people with something to share. Pitch your idea and we'll handle the rest. Your community is ready for it.</p>
+        </div>
+        <a href="mailto:hello@pureimagination.org" class="pitch-cta">Pitch your class ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP -->
+  <section class="signup-section" id="signup">
+    <div class="container">
+      <div class="signup-inner">
+        <span class="section-kicker">Stay in the loop</span>
+        <h2>Know when new sessions open</h2>
+        <p>We email when new sessions open and when the schedule changes. Nothing else.</p>
+        <form class="signup-form" onsubmit="event.preventDefault();this.innerHTML='<p style=\'font-family:var(--font-mono);font-size:14px;\'>You\'re in. ★</p>';">
+          <input class="signup-input" type="email" placeholder="your@email.com" required aria-label="Email address">
+          <button class="signup-btn" type="submit">Sign me up</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <img src="icons/tri-mark.svg" width="28" height="28" alt="" aria-hidden="true">
+          Pure Imagination
+        </div>
+        <div class="footer-tagline">Seattle, WA &middot; Free, community-first theatre arts</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com" target="_blank" rel="noopener"><i class="ph ph-instagram-logo"></i> Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Rotating topics per slot (cycles by Saturday index from a fixed reference point)
+const INDUSTRY_TOPICS = [
+  "How to Audition",
+  "Actor Finances 101",
+  "The Understudy Life",
+  "Headshots & Self-Tape",
+  "Building Your Resume",
+  "Working with a Director",
+];
+const DANCE_TOPICS   = ["Jazz", "Tap"];
+const WORKSHOP_TOPICS = ["Scene Work", "Song"];
+
+// Find next 4 Saturdays from today
+function nextSaturdays(n) {
+  const days = [];
+  const d = new Date();
+  d.setHours(0,0,0,0);
+  // Advance to next Saturday (day 6)
+  const diff = (6 - d.getDay() + 7) % 7 || 7;
+  d.setDate(d.getDate() + diff);
+  for (let i = 0; i < n; i++) {
+    days.push(new Date(d));
+    d.setDate(d.getDate() + 7);
+  }
+  return days;
+}
+
+// Use a stable week index so topics don't shift day-to-day
+// Week 0 = Jan 4 2026 (first Saturday of year)
+const EPOCH = new Date('2026-01-03'); // Saturday
+function weekIndex(date) {
+  return Math.round((date - EPOCH) / (7 * 24 * 3600 * 1000));
+}
+
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+const sats = nextSaturdays(4);
+const grid = document.getElementById('cal-grid');
+
+sats.forEach(sat => {
+  const wi = weekIndex(sat);
+  const industry = INDUSTRY_TOPICS[wi % INDUSTRY_TOPICS.length];
+  const dance    = DANCE_TOPICS[wi % DANCE_TOPICS.length];
+  const workshop = WORKSHOP_TOPICS[wi % WORKSHOP_TOPICS.length];
+
+  const col = document.createElement('div');
+  col.className = 'cal-col';
+  col.innerHTML = `
+    <div class="cal-date">
+      <div class="cal-date-day">${DAYS[sat.getDay()]} · ${MONTHS[sat.getMonth()]} ${sat.getDate()}</div>
+      <div class="cal-date-num">${sat.getDate()}</div>
+    </div>
+    <div class="cal-slot" style="background:var(--wash-spruce);">
+      <div class="cal-time">9:00am</div>
+      <div class="cal-class" style="color:var(--spruce);">Behind the Curtain</div>
+      <div class="cal-topic">${industry}</div>
+    </div>
+    <div class="cal-slot" style="background:var(--wash-bubble);">
+      <div class="cal-time">10:00am</div>
+      <div class="cal-class" style="color:var(--bubblegum);">Dance</div>
+      <div class="cal-topic">${dance}</div>
+    </div>
+    <div class="cal-slot" style="background:var(--wash-marigold);">
+      <div class="cal-time">11:00am</div>
+      <div class="cal-class" style="color:var(--marigold);">The Workshop</div>
+      <div class="cal-topic">${workshop}</div>
+    </div>
+  `;
+  grid.appendChild(col);
+});
+</script>
+</body>
+</html>

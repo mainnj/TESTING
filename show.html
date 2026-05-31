@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show — Pure Imagination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=Anton&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+:root {
+  --paper:#F6EDDD;--paper-deep:#ECDDC2;--paper-white:#FBF6EC;
+  --ink:#2A2233;--ink-soft:#5A4F60;--ink-faint:#8C8294;
+  --tomato:#EE5A3C;--marigold:#F4A92B;--spruce:#16877A;--bubblegum:#E85C95;--cornflower:#4E6FD6;
+  --wash-tomato:#FBD9CF;--wash-marigold:#FBE7C0;--wash-spruce:#C6E2DC;--wash-bubble:#FAD4E4;--wash-corn:#D5DEF6;
+  --font-display:'Bricolage Grotesque',sans-serif;--font-marquee:'Anton',sans-serif;
+  --font-body:'Hanken Grotesk',sans-serif;--font-mono:'Space Mono',monospace;
+  --outline:2.5px solid var(--ink);
+  --shadow-stamp:3px 3px 0 var(--ink);--shadow-card:6px 6px 0 var(--ink);--shadow-pop:10px 10px 0 var(--ink);
+  --ease-out:cubic-bezier(.2,0,.2,1);--r-md:6px;--r-pill:999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{color:var(--spruce);}
+:focus-visible{outline:3px solid var(--cornflower);outline-offset:3px;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-0.02em;line-height:1.1;}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:15px;padding:12px 26px;border-radius:var(--r-pill);border:var(--outline);cursor:pointer;text-decoration:none;transition:transform 140ms var(--ease-out),box-shadow 140ms var(--ease-out);white-space:nowrap;}
+.btn:hover{transform:translate(-1px,-1px);text-decoration:none;}.btn:active{transform:translate(3px,3px);}
+.btn-primary{color:var(--paper);box-shadow:var(--shadow-stamp);}
+.btn-primary:hover{box-shadow:var(--shadow-card);color:var(--paper);}.btn-primary:active{box-shadow:none;}
+.btn-ghost{background:transparent;}.btn-ghost:hover{box-shadow:var(--shadow-stamp);}
+
+/* NAV */
+#nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:2.5px solid var(--ink);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1160px;margin:0 auto;}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.nav-links a{font-family:var(--font-body);font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;transition:color 120ms;}
+.nav-links a:hover,.nav-links a.active{color:var(--tomato);}
+.nav-toggle{display:none;background:none;border:var(--outline);border-radius:var(--r-md);padding:6px 10px;cursor:pointer;font-size:20px;}
+@media(max-width:768px){.nav-toggle{display:flex;align-items:center;}.nav-links,.nav-cta-wrap{display:none;}
+  .nav-links.open{display:flex;flex-direction:column;gap:16px;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:2.5px solid var(--ink);padding:20px 24px;}}
+
+/* TICKER */
+.ticker-band{background:var(--ink);color:var(--paper);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:10px 0;overflow:hidden;}
+.ticker-inner{display:flex;gap:48px;white-space:nowrap;animation:ticker 22s linear infinite;}
+.ticker-inner span{font-family:var(--font-marquee);font-size:14px;letter-spacing:.1em;display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.ticker-inner .star{color:var(--tomato);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* PLACEHOLDER CARDS */
+.placeholder-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:64px 0 96px;}
+@media(max-width:640px){.placeholder-grid{grid-template-columns:1fr;}}
+.placeholder-card{background:var(--paper-white);border:var(--outline);border-radius:8px;box-shadow:var(--shadow-card);padding:56px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:360px;position:relative;cursor:pointer;transition:transform 150ms var(--ease-out),box-shadow 150ms var(--ease-out);}
+.placeholder-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-pop);}
+.placeholder-card:active{transform:translate(3px,3px);box-shadow:none;}
+.placeholder-card::before{content:'';position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:60px;height:20px;opacity:.88;z-index:2;border-left:1px solid rgba(0,0,0,.1);border-right:1px solid rgba(0,0,0,.1);}
+.placeholder-card:nth-child(1){transform:rotate(-.8deg);}.placeholder-card:nth-child(1)::before{background:var(--tomato);}
+.placeholder-card:nth-child(2){transform:rotate(.6deg);}.placeholder-card:nth-child(2)::before{background:var(--marigold);}
+.placeholder-card:hover{transform:rotate(0) translate(-2px,-2px);}
+.card-icon{font-size:52px;margin-bottom:20px;opacity:.5;}
+.card-label{font-family:var(--font-marquee);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px;}
+.card-heading{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,4vw,36px);margin-bottom:14px;}
+.card-body{font-size:16px;color:var(--ink-soft);line-height:1.6;max-width:280px;}
+
+/* back link */
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);text-decoration:none;padding:24px 0 0;transition:color 120ms;}
+.back-link:hover{color:var(--tomato);}
+
+/* FOOTER */
+#footer{background:var(--ink);color:var(--paper-deep);padding:48px 0;margin-top:0;border-top:2.5px solid var(--ink);}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+.footer-logo{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.02em;color:var(--paper);display:flex;align-items:center;gap:10px;}
+.footer-tagline{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:4px;}
+.footer-links{display:flex;gap:24px;list-style:none;}
+.footer-links a{color:var(--ink-faint);font-size:14px;display:flex;align-items:center;gap:6px;transition:color 120ms;}
+.footer-links a:hover{color:var(--paper);text-decoration:none;}
+@media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start;}}
+  </style>
+</head>
+<body>
+
+<header id="nav" role="banner">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <img src="icons/tri-mark.svg" width="32" height="32" alt="" aria-hidden="true">
+      Pure Imagination
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="this.nextElementSibling.classList.toggle('open')"><i class="ph ph-list"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html#mission">About</a></li>
+      <li><a href="season.html" class="active">Season</a></li>
+      <li><a href="class.html">CLASS</a></li>
+      <li><a href="index.html#team">The team</a></li>
+      <li><a href="donate.html">Donate</a></li>
+    </ul>
+    <div class="nav-cta-wrap" style="margin-left:16px;">
+      <a href="index.html#signup" class="btn btn-primary" style="font-size:14px;padding:10px 20px;background:var(--tomato);">Get notified</a>
+    </div>
+  </nav>
+</header>
+
+<div class="ticker-band" aria-hidden="true">
+  <div class="ticker-inner">
+    <span><span class="star">★</span> SHOW PAGES COMING SOON</span>
+    <span><span class="star">★</span> MORE DETAILS ON THE WAY</span>
+    <span><span class="star">★</span> SPRING SEASON '26</span>
+    <span><span class="star">★</span> BALLARD, SEATTLE</span>
+    <span><span class="star">★</span> SHOW PAGES COMING SOON</span>
+    <span><span class="star">★</span> MORE DETAILS ON THE WAY</span>
+    <span><span class="star">★</span> SPRING SEASON '26</span>
+    <span><span class="star">★</span> BALLARD, SEATTLE</span>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <a href="season.html" class="back-link"><i class="ph ph-arrow-left"></i> Back to season</a>
+
+    <div style="padding:48px 0 16px;">
+      <span style="font-family:var(--font-marquee);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);">Show details</span>
+      <h1 style="font-size:clamp(36px,6vw,72px);font-weight:800;margin-top:10px;margin-bottom:0;">We're building this page.</h1>
+    </div>
+
+    <div class="placeholder-grid">
+
+      <div class="placeholder-card">
+        <i class="ph ph-clock card-icon" style="color:var(--tomato);"></i>
+        <div class="card-label">Coming soon</div>
+        <h2 class="card-heading">Show details on their way</h2>
+        <p class="card-body">Full info including dates, times, cast, and tickets will live here. Check back soon or sign up for updates.</p>
+        <a href="index.html#signup" style="margin-top:24px;display:inline-flex;align-items:center;gap:8px;background:var(--tomato);color:var(--paper);font-family:var(--font-body);font-weight:600;font-size:14px;padding:11px 24px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none;transition:transform 140ms,box-shadow 140ms;" onmouseover="this.style.transform='translate(-1px,-1px)';this.style.boxShadow='6px 6px 0 var(--ink)'" onmouseout="this.style.transform='';this.style.boxShadow='3px 3px 0 var(--ink)'">Get notified</a>
+      </div>
+
+      <div class="placeholder-card">
+        <i class="ph ph-chat-circle-text card-icon" style="color:var(--marigold);"></i>
+        <div class="card-label">We want to hear from you</div>
+        <h2 class="card-heading">Leave your ideas with us</h2>
+        <p class="card-body">Got a story, a song, a something? We'd love to know. Every show we make starts with a conversation.</p>
+        <a href="mailto:hello@pureimagination.org" style="margin-top:24px;display:inline-flex;align-items:center;gap:8px;background:var(--marigold);color:var(--ink);font-family:var(--font-body);font-weight:600;font-size:14px;padding:11px 24px;border-radius:999px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none;transition:transform 140ms,box-shadow 140ms;" onmouseover="this.style.transform='translate(-1px,-1px)';this.style.boxShadow='6px 6px 0 var(--ink)'" onmouseout="this.style.transform='';this.style.boxShadow='3px 3px 0 var(--ink)'">Say hello ↗</a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <img src="icons/tri-mark.svg" width="28" height="28" alt="" aria-hidden="true">
+          Pure Imagination
+        </div>
+        <div class="footer-tagline">Seattle, WA &middot; Free, community-first theatre arts</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com" target="_blank" rel="noopener"><i class="ph ph-instagram-logo"></i> Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

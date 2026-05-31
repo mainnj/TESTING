@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate — Pure Imagination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..60,700;12..60,800&family=Anton&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+:root {
+  --paper:#F6EDDD;--paper-deep:#ECDDC2;--paper-white:#FBF6EC;
+  --ink:#2A2233;--ink-soft:#5A4F60;--ink-faint:#8C8294;
+  --tomato:#EE5A3C;--marigold:#F4A92B;--spruce:#16877A;--bubblegum:#E85C95;--cornflower:#4E6FD6;
+  --wash-tomato:#FBD9CF;--wash-marigold:#FBE7C0;--wash-spruce:#C6E2DC;--wash-bubble:#FAD4E4;--wash-corn:#D5DEF6;
+  --font-display:'Bricolage Grotesque',sans-serif;--font-marquee:'Anton',sans-serif;
+  --font-body:'Hanken Grotesk',sans-serif;--font-mono:'Space Mono',monospace;
+  --outline:2.5px solid var(--ink);
+  --shadow-stamp:3px 3px 0 var(--ink);--shadow-card:6px 6px 0 var(--ink);--shadow-pop:10px 10px 0 var(--ink);
+  --ease-out:cubic-bezier(.2,0,.2,1);--r-md:6px;--r-pill:999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{color:var(--spruce);}
+:focus-visible{outline:3px solid var(--cornflower);outline-offset:3px;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-0.02em;line-height:1.1;}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:15px;padding:12px 26px;border-radius:var(--r-pill);border:var(--outline);cursor:pointer;text-decoration:none;transition:transform 140ms var(--ease-out),box-shadow 140ms var(--ease-out);white-space:nowrap;}
+.btn:hover{transform:translate(-1px,-1px);text-decoration:none;}.btn:active{transform:translate(3px,3px);}
+.btn-primary{background:var(--tomato);color:var(--paper);box-shadow:var(--shadow-stamp);}
+.btn-primary:hover{box-shadow:var(--shadow-card);color:var(--paper);}.btn-primary:active{box-shadow:none;}
+.section-kicker{font-family:var(--font-marquee);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:12px;}
+
+/* NAV */
+#nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:2.5px solid var(--ink);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1160px;margin:0 auto;}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.nav-links a{font-family:var(--font-body);font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;transition:color 120ms;}
+.nav-links a:hover,.nav-links a.active{color:var(--tomato);}
+.nav-toggle{display:none;background:none;border:var(--outline);border-radius:var(--r-md);padding:6px 10px;cursor:pointer;font-size:20px;}
+@media(max-width:768px){.nav-toggle{display:flex;align-items:center;}.nav-links,.nav-cta-wrap{display:none;}
+  .nav-links.open{display:flex;flex-direction:column;gap:16px;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:2.5px solid var(--ink);padding:20px 24px;}}
+
+/* TICKER */
+.ticker-band{background:var(--marigold);color:var(--ink);border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:10px 0;overflow:hidden;}
+.ticker-inner{display:flex;gap:48px;white-space:nowrap;animation:ticker 28s linear infinite;}
+.ticker-inner span{font-family:var(--font-marquee);font-size:14px;letter-spacing:.1em;display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.ticker-inner .star{color:var(--tomato);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* HERO */
+.donate-hero{padding:72px 0 64px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+@media(max-width:768px){.donate-hero{grid-template-columns:1fr;gap:48px;}}
+.donate-hero h1{font-size:clamp(44px,7vw,88px);font-weight:800;line-height:1.0;margin-bottom:20px;}
+.donate-hero p{font-size:19px;color:var(--ink-soft);line-height:1.65;margin-bottom:0;}
+
+/* DONATION BOX */
+.donate-box{background:var(--paper-white);border:var(--outline);border-radius:8px;box-shadow:var(--shadow-pop);padding:36px;position:relative;}
+.donate-box::before{content:'';position:absolute;top:-11px;left:40px;width:64px;height:20px;background:var(--marigold);opacity:.9;z-index:2;border-left:1px solid rgba(0,0,0,.1);border-right:1px solid rgba(0,0,0,.1);transform:rotate(-1deg);}
+.donate-box-head{font-family:var(--font-display);font-weight:800;font-size:26px;margin-bottom:6px;}
+.donate-box-sub{font-size:15px;color:var(--ink-soft);margin-bottom:28px;}
+.freq-toggle{display:flex;border:var(--outline);border-radius:var(--r-pill);overflow:hidden;margin-bottom:28px;width:fit-content;}
+.freq-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 22px;border:none;background:transparent;cursor:pointer;color:var(--ink-soft);transition:background 120ms,color 120ms;font-weight:700;}
+.freq-btn.active{background:var(--ink);color:var(--paper);}
+.amounts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.amt-btn{font-family:var(--font-mono);font-weight:700;font-size:16px;padding:14px 8px;border:var(--outline);border-radius:6px;background:var(--paper);cursor:pointer;text-align:center;transition:transform 120ms,box-shadow 120ms,background 120ms,color 120ms;color:var(--ink);}
+.amt-btn:hover{transform:translate(-1px,-1px);box-shadow:var(--shadow-stamp);}
+.amt-btn:active{transform:translate(3px,3px);box-shadow:none;}
+.amt-btn.selected{background:var(--tomato);color:var(--paper);border-color:var(--tomato);}
+.custom-row{margin-bottom:28px;}
+.custom-input{width:100%;border:var(--outline);border-radius:6px;background:var(--paper);font-family:var(--font-mono);font-size:16px;padding:13px 16px;color:var(--ink);outline:none;}
+.custom-input:focus{outline:3px solid var(--cornflower);outline-offset:2px;}
+.donate-total{display:flex;justify-content:space-between;align-items:center;border-top:1.5px dashed var(--ink-faint);padding-top:20px;margin-bottom:20px;}
+.donate-total-label{font-size:15px;color:var(--ink-soft);}
+.donate-total-amount{font-family:var(--font-mono);font-weight:700;font-size:28px;}
+.donate-btn{width:100%;padding:18px;font-size:18px;font-weight:700;border-radius:var(--r-pill);border:var(--outline);cursor:pointer;font-family:var(--font-body);color:var(--paper);background:var(--tomato);box-shadow:var(--shadow-stamp);transition:transform 140ms,box-shadow 140ms;}
+.donate-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-pop);}
+.donate-btn:active{transform:translate(3px,3px);box-shadow:none;}
+.donate-note{text-align:center;font-size:13px;color:var(--ink-faint);margin-top:12px;line-height:1.5;}
+
+/* WHAT IT FUNDS */
+.funds-section{background:var(--paper-deep);border-top:var(--outline);border-bottom:var(--outline);padding:80px 0;position:relative;}
+.funds-section::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.04;
+  background-image:radial-gradient(circle,var(--ink) 1px,transparent 1px);background-size:18px 18px;}
+.funds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+@media(max-width:640px){.funds-grid{grid-template-columns:1fr;}}
+.fund-card{background:var(--paper-white);border:var(--outline);border-radius:6px;box-shadow:var(--shadow-stamp);padding:28px 24px;position:relative;}
+.fund-card::before{content:'';position:absolute;top:-9px;left:28px;width:52px;height:18px;opacity:.85;z-index:2;border-left:1px solid rgba(0,0,0,.1);border-right:1px solid rgba(0,0,0,.1);}
+.fund-card:nth-child(1){transform:rotate(-.5deg);}.fund-card:nth-child(1)::before{background:var(--tomato);}
+.fund-card:nth-child(2){transform:rotate(.4deg);}.fund-card:nth-child(2)::before{background:var(--spruce);}
+.fund-card:nth-child(3){transform:rotate(-.3deg);}.fund-card:nth-child(3)::before{background:var(--marigold);}
+.fund-icon{font-size:36px;margin-bottom:16px;}
+.fund-title{font-family:var(--font-display);font-weight:800;font-size:22px;margin-bottom:8px;}
+.fund-desc{font-size:15px;color:var(--ink-soft);line-height:1.55;}
+
+/* STAT BAND */
+.stat-band{padding:72px 0;border-bottom:var(--outline);}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center;}
+@media(max-width:600px){.stat-grid{grid-template-columns:1fr;}}
+.stat-card{background:var(--paper-white);border:var(--outline);border-radius:6px;box-shadow:var(--shadow-stamp);padding:32px 24px;}
+.stat-card:nth-child(1){transform:rotate(-.6deg);}
+.stat-card:nth-child(2){transform:rotate(.5deg);}
+.stat-card:nth-child(3){transform:rotate(-.4deg);}
+.stat-num{font-family:var(--font-marquee);font-size:52px;line-height:1;margin-bottom:8px;}
+.stat-label{font-size:15px;color:var(--ink-soft);}
+
+/* QUOTE */
+.quote-section{padding:80px 0;}
+.quote-inner{max-width:680px;margin:0 auto;text-align:center;}
+blockquote{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.25;letter-spacing:-0.02em;color:var(--ink);margin-bottom:20px;}
+.quote-attr{font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);}
+
+/* FOOTER */
+#footer{background:var(--ink);color:var(--paper-deep);padding:48px 0;border-top:2.5px solid var(--ink);}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+.footer-logo{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.02em;color:var(--paper);display:flex;align-items:center;gap:10px;}
+.footer-tagline{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:4px;}
+.footer-links{display:flex;gap:24px;list-style:none;}
+.footer-links a{color:var(--ink-faint);font-size:14px;display:flex;align-items:center;gap:6px;transition:color 120ms;}
+.footer-links a:hover{color:var(--paper);text-decoration:none;}
+@media(max-width:600px){.footer-inner{flex-direction:column;align-items:flex-start;}}
+  </style>
+</head>
+<body>
+
+<header id="nav" role="banner">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <img src="icons/tri-mark.svg" width="32" height="32" alt="" aria-hidden="true">
+      Pure Imagination
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="this.nextElementSibling.classList.toggle('open')"><i class="ph ph-list"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html#mission">About</a></li>
+      <li><a href="season.html">Season</a></li>
+      <li><a href="class.html">CLASS</a></li>
+      <li><a href="index.html#team">The team</a></li>
+      <li><a href="donate.html" class="active">Donate</a></li>
+    </ul>
+    <div class="nav-cta-wrap" style="margin-left:16px;">
+      <a href="index.html#signup" class="btn btn-primary" style="font-size:14px;padding:10px 20px;">Get notified</a>
+    </div>
+  </nav>
+</header>
+
+<div class="ticker-band" aria-hidden="true">
+  <div class="ticker-inner">
+    <span><span class="star">★</span> KEEP THE LIGHTS ON</span>
+    <span><span class="star">★</span> 100% GOES TO THE WORK</span>
+    <span><span class="star">★</span> COMMUNITY FUNDED</span>
+    <span><span class="star">★</span> FREE THEATRE FOR ALL</span>
+    <span><span class="star">★</span> BALLARD, SEATTLE</span>
+    <span><span class="star">★</span> THANK YOU</span>
+    <span><span class="star">★</span> KEEP THE LIGHTS ON</span>
+    <span><span class="star">★</span> 100% GOES TO THE WORK</span>
+    <span><span class="star">★</span> COMMUNITY FUNDED</span>
+    <span><span class="star">★</span> FREE THEATRE FOR ALL</span>
+    <span><span class="star">★</span> BALLARD, SEATTLE</span>
+    <span><span class="star">★</span> THANK YOU</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- HERO + DONATE FORM -->
+  <div class="container">
+    <div class="donate-hero">
+      <div>
+        <span class="section-kicker">Support Pure Imagination</span>
+        <h1>Keep the lights on.</h1>
+        <p>We make theatre free because we think that's the only fair way to do it. Your donation covers the venue, the materials, and the people who make it possible. Everything goes directly to the work.</p>
+        <p style="margin-top:20px;font-size:16px;color:var(--ink-faint);">Pure Imagination is a 501(c)(3) non-profit. Donations are tax-deductible.</p>
+      </div>
+
+      <div class="donate-box" id="donate-box">
+        <div class="donate-box-head">Make a donation</div>
+        <div class="donate-box-sub">Choose a frequency, pick an amount. Every dollar helps.</div>
+
+        <div class="freq-toggle">
+          <button class="freq-btn active" id="freq-once" onclick="setFreq('once')">Once</button>
+          <button class="freq-btn" id="freq-monthly" onclick="setFreq('monthly')">Monthly</button>
+        </div>
+
+        <div class="amounts-grid" id="amounts-grid">
+          <button class="amt-btn" data-amt="10" onclick="selectAmt(10)">$10</button>
+          <button class="amt-btn selected" data-amt="25" onclick="selectAmt(25)">$25</button>
+          <button class="amt-btn" data-amt="50" onclick="selectAmt(50)">$50</button>
+          <button class="amt-btn" data-amt="100" onclick="selectAmt(100)">$100</button>
+        </div>
+        <div class="custom-row">
+          <input class="custom-input" type="number" min="1" id="custom-amt" placeholder="Or enter your own amount" oninput="if(this.value){selectAmt(parseInt(this.value)||0);}">
+        </div>
+
+        <div class="donate-total">
+          <span class="donate-total-label" id="freq-label">One-time gift</span>
+          <span class="donate-total-amount" id="total-display">$25</span>
+        </div>
+        <button class="donate-btn" id="donate-btn" onclick="handleDonate()">Donate $25</button>
+        <p class="donate-note">Secure. No account needed. You'll receive a receipt by email.<br>Questions? <a href="mailto:hello@pureimagination.org">hello@pureimagination.org</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT IT FUNDS -->
+  <section class="funds-section">
+    <div class="container">
+      <span class="section-kicker">Where it goes</span>
+      <h2 style="font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:0;">Your money does real things</h2>
+      <div class="funds-grid">
+        <div class="fund-card">
+          <div class="fund-icon"><i class="ph ph-door-open" style="color:var(--tomato);"></i></div>
+          <h3 class="fund-title">Venue &amp; space</h3>
+          <p class="fund-desc">The little room in Ballard doesn't pay for itself. Rent, utilities, basic upkeep. This is the first bill we pay.</p>
+        </div>
+        <div class="fund-card">
+          <div class="fund-icon"><i class="ph ph-palette" style="color:var(--spruce);"></i></div>
+          <h3 class="fund-title">Production costs</h3>
+          <p class="fund-desc">Sets, costumes, lights, mics. The stuff that makes a show a show. We keep it lean but we don't cut corners where it counts.</p>
+        </div>
+        <div class="fund-card">
+          <div class="fund-icon"><i class="ph ph-users-three" style="color:var(--marigold);"></i></div>
+          <h3 class="fund-title">People &amp; teaching</h3>
+          <p class="fund-desc">Paying instructors fairly and keeping classes free for students. Most of our budget goes here because people are the whole point.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER WAYS TO HELP -->
+  <div style="background:var(--paper-deep);border-top:var(--outline);border-bottom:var(--outline);padding:64px 0;">
+    <div class="container">
+      <span class="section-kicker">Other ways to help</span>
+      <h2 style="font-size:clamp(28px,4vw,44px);font-weight:800;margin-bottom:16px;">Money isn't the only thing</h2>
+      <p style="font-size:17px;color:var(--ink-soft);max-width:560px;line-height:1.6;margin-bottom:40px;">Show up to a show. Tell a friend. Volunteer a Saturday. Pitch a class idea. All of it matters as much as a donation.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="season.html" class="btn btn-primary">See what's on</a>
+        <a href="class.html" class="btn" style="background:var(--paper-white);box-shadow:var(--shadow-stamp);">Teach a class</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <img src="icons/tri-mark.svg" width="28" height="28" alt="" aria-hidden="true">
+          Pure Imagination
+        </div>
+        <div class="footer-tagline">Seattle, WA &middot; Free, community-first theatre arts</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com" target="_blank" rel="noopener"><i class="ph ph-instagram-logo"></i> Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+let selectedAmt = 25;
+let freq = 'once';
+
+function setFreq(f) {
+  freq = f;
+  document.getElementById('freq-once').classList.toggle('active', f === 'once');
+  document.getElementById('freq-monthly').classList.toggle('active', f === 'monthly');
+  document.getElementById('freq-label').textContent = f === 'once' ? 'One-time gift' : 'Per month';
+  updateBtn();
+}
+
+function selectAmt(amt) {
+  selectedAmt = amt;
+  document.querySelectorAll('.amt-btn').forEach(b => {
+    const v = parseInt(b.dataset.amt);
+    b.classList.toggle('selected', v === amt);
+  });
+  if ([10,25,50,100].includes(amt)) {
+    document.getElementById('custom-amt').value = '';
+  }
+  updateBtn();
+}
+
+function updateBtn() {
+  const suffix = freq === 'monthly' ? '/mo' : '';
+  document.getElementById('total-display').textContent = '$' + selectedAmt + suffix;
+  document.getElementById('donate-btn').textContent = 'Donate $' + selectedAmt + suffix;
+}
+
+function handleDonate() {
+  // TODO: connect to Stripe or payment processor
+  const box = document.getElementById('donate-box');
+  box.innerHTML = `
+    <div style="text-align:center;padding:24px 0;">
+      <div style="font-size:56px;margin-bottom:16px;">★</div>
+      <h2 style="font-family:var(--font-display);font-size:28px;font-weight:800;margin-bottom:12px;">Thank you.</h2>
+      <p style="font-size:16px;color:var(--ink-soft);">Your support keeps the lights on and the doors open. We'll send a receipt to your email.</p>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>

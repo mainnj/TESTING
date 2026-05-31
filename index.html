@@ -458,10 +458,11 @@ h1,h2,h3 {
 .programs-subhead { color: var(--ink-soft); max-width: 520px; }
 
 .programs-grid {
-  display: grid; grid-template-columns: repeat(3,1fr);
+  display: grid; grid-template-columns: repeat(2,1fr);
   gap: 28px; position: relative; z-index: 1;
   align-items: start;
 }
+@media (max-width: 640px) { .programs-grid { grid-template-columns: 1fr; } }
 .program-card {
   background: var(--paper-white);
   border: var(--outline); border-radius: var(--r-md);
@@ -477,6 +478,7 @@ h1,h2,h3 {
 .program-card:nth-child(1) { --card-tilt: rotate(-.8deg); transform: rotate(-.8deg); --tape-bg: var(--wash-tomato); border-left: 4px solid var(--tomato); }
 .program-card:nth-child(2) { --card-tilt: rotate(.5deg);  transform: rotate(.5deg);  --tape-bg: var(--wash-marigold); border-left: 4px solid var(--marigold); }
 .program-card:nth-child(3) { --card-tilt: rotate(-.6deg); transform: rotate(-.6deg); --tape-bg: var(--wash-spruce); border-left: 4px solid var(--spruce); }
+.program-card:nth-child(4) { --card-tilt: rotate(.4deg);  transform: rotate(.4deg);  --tape-bg: var(--wash-bubble); border-left: 4px solid var(--bubblegum); }
 
 /* Washi tape */
 .program-card::before {
@@ -505,6 +507,7 @@ h1,h2,h3 {
 .program-card:nth-child(1) .program-icon { background: var(--wash-tomato); color: var(--tomato); }
 .program-card:nth-child(2) .program-icon { background: var(--wash-marigold); color: var(--ink); }
 .program-card:nth-child(3) .program-icon { background: var(--wash-spruce); color: var(--spruce); }
+.program-card:nth-child(4) .program-icon { background: var(--wash-bubble); color: var(--bubblegum); }
 
 .program-name {
   font-family: var(--font-display); font-size: 22px; font-weight: 700;
@@ -774,25 +777,7 @@ h1,h2,h3 {
 <header id="nav" role="banner">
   <nav class="nav-inner" aria-label="Main navigation">
     <a href="#" class="nav-logo">
-      <!-- Tri-mark: three equal wedges from centroid, one per founder -->
-      <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Triangle vertices: A=top(24,3) B=bottom-left(3,44) C=bottom-right(45,44) -->
-        <!-- Centroid G=(24,30.3) -->
-        <!-- Tomato wedge: owns bottom side (B→C) -->
-        <path d="M24 30.3 L3 44 L45 44 Z" fill="#EE5A3C"/>
-        <!-- Marigold wedge: owns right side (C→A) -->
-        <path d="M24 30.3 L45 44 L24 3 Z" fill="#F4A92B"/>
-        <!-- Spruce wedge: owns left side (A→B) -->
-        <path d="M24 30.3 L24 3 L3 44 Z" fill="#16877A"/>
-        <!-- Cream hub at centroid -->
-        <circle cx="24" cy="30.3" r="4" fill="#F6EDDD"/>
-        <!-- Ink outline over whole triangle -->
-        <polygon points="24,3 3,44 45,44" fill="none" stroke="#2A2233" stroke-width="2.5" stroke-linejoin="round"/>
-        <!-- Internal lines from centroid to vertices -->
-        <line x1="24" y1="30.3" x2="24" y2="3"  stroke="#2A2233" stroke-width="1.5"/>
-        <line x1="24" y1="30.3" x2="3"  y2="44" stroke="#2A2233" stroke-width="1.5"/>
-        <line x1="24" y1="30.3" x2="45" y2="44" stroke="#2A2233" stroke-width="1.5"/>
-      </svg>
+      <img src="icons/tri-mark.svg" width="32" height="32" alt="" aria-hidden="true">
       Pure Imagination
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation"
@@ -801,9 +786,10 @@ h1,h2,h3 {
     </button>
     <ul class="nav-links">
       <li><a href="#mission">About</a></li>
-      <li><a href="#programs">Programs</a></li>
-      <li><a href="#programs">CLASS</a></li>
+      <li><a href="season.html">Season</a></li>
+      <li><a href="class.html">CLASS</a></li>
       <li><a href="#team">The team</a></li>
+      <li><a href="donate.html">Donate</a></li>
     </ul>
     <div class="nav-cta-wrap" style="margin-left:16px;">
       <a href="#signup" class="btn btn-primary" style="font-size:14px;padding:10px 20px;">Get notified</a>
@@ -953,79 +939,40 @@ h1,h2,h3 {
     <div class="programs-grid">
 
       <article class="program-card">
-        <div class="program-icon">
-          <!-- Running figure / movement -->
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="2.2" fill="currentColor" stroke="none"/>
-            <path d="M15 8.5 L11 14 L7 18"/>
-            <path d="M15 8.5 L18 13 L22 15"/>
-            <path d="M11 14 L13 20 L10 26"/>
-            <path d="M13 20 L17 24"/>
-          </svg>
-        </div>
+        <div class="program-icon"><img src="icons/movement.svg" width="28" height="28" alt="" aria-hidden="true"></div>
         <h3 class="program-name">Movement for All</h3>
         <p class="program-body">Three hours of tap, jazz, ballet, heels, and movement. Led by working artists, open to every body, every week.</p>
-        <span class="chip">FREE &middot; WEEKLY</span>
+        <span class="chip">FREE &middot; SATURDAYS 10AM</span>
       </article>
 
       <article class="program-card">
-        <div class="program-icon">
-          <!-- Microphone / workshop -->
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="10" y="3" width="8" height="13" rx="4"/>
-            <path d="M6 14a8 8 0 0 0 16 0"/>
-            <line x1="14" y1="22" x2="14" y2="26"/>
-            <line x1="10" y1="26" x2="18" y2="26"/>
-          </svg>
-        </div>
+        <div class="program-icon"><img src="icons/song.svg" width="28" height="28" alt="" aria-hidden="true"></div>
         <h3 class="program-name">The Workshop</h3>
         <p class="program-body">Songs, monologues, scenes. A space to take creative risks without judgment. Not a class. A room.</p>
-        <span class="chip">FREE &middot; MONTHLY</span>
+        <span class="chip">FREE &middot; SATURDAYS 11AM</span>
       </article>
 
       <article class="program-card">
-        <div class="program-icon">
-          <!-- Theatre mask / behind the curtain -->
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6 C4 6 8 4 14 4 C20 4 24 6 24 6 L23 17 C23 21 19 24 14 24 C9 24 5 21 5 17 Z"/>
-            <path d="M9 13 Q10.5 15 12 13" stroke-width="1.8"/>
-            <path d="M16 13 Q17.5 15 19 13" stroke-width="1.8"/>
-            <path d="M10 10 Q11 8.5 12 10"/>
-            <path d="M16 10 Q17 8.5 18 10"/>
-          </svg>
-        </div>
+        <div class="program-icon"><img src="icons/theatre.svg" width="28" height="28" alt="" aria-hidden="true"></div>
         <h3 class="program-name">Behind the Curtain</h3>
         <p class="program-body">The real stuff. Auditions, finances, swinging, working actor life. Everything they don't teach you in school.</p>
-        <span class="chip">FREE &middot; SEASONAL</span>
+        <span class="chip">FREE &middot; SATURDAYS 9AM</span>
+      </article>
+
+      <article class="program-card">
+        <div class="program-icon"><img src="icons/community.svg" width="28" height="28" alt="" aria-hidden="true"></div>
+        <h3 class="program-name">Open Floor</h3>
+        <p class="program-body">Got something to share? Pitch your idea. We vet, schedule, and produce it. You bring yourself and your thing.</p>
+        <span class="chip">FREE &middot; BY COMMUNITY</span>
       </article>
 
     </div>
+    <div style="text-align:center; margin-top:40px; position:relative; z-index:1;">
+      <a href="class.html" class="btn btn-secondary">See the full CLASS schedule</a>
+    </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════════
-     COMMUNITY PHOTO STRIP
-══════════════════════════════════════════════════════ -->
-<section id="community" aria-labelledby="community-headline">
-  <div class="container">
-    <div class="community-header">
-      <div class="kicker">FROM THE COMMUNITY</div>
-      <h2 class="community-headline" id="community-headline">See you on the floor.</h2>
-      <p class="community-subhead">This is what CLASS looks like in the wild.</p>
-    </div>
-    <div class="photo-strip">
-      <div class="strip-photo">
-        <img src="rehearsal-group.jpg" alt="Large group dance rehearsal in a black studio, full CLASS session in motion">
-      </div>
-      <div class="strip-photo">
-        <img src="tap-class.jpg" alt="Tap class in studio, four people in tap shoes mid-combination">
-      </div>
-      <div class="strip-photo">
-        <img src="class-stage-group.jpg" alt="Group of performers on stage viewed from behind, facing the empty house">
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ══════════════════════════════════════════════════════
      TEAM
@@ -1043,9 +990,9 @@ h1,h2,h3 {
     <div class="founders-banner" aria-hidden="false">
       <div class="founders-photo-wrap">
         <img src="founders-staircase.jpg"
-          alt="Nicholas, Kable, and Savannah, the three founders of Pure Imagination, on a stage set staircase">
+          alt="Kable, Savannah, and Nicholas, the three founders of Pure Imagination, on a stage set staircase">
       </div>
-      <span class="founders-label">Nicholas &middot; Kable &middot; Savannah</span>
+      <span class="founders-label">Kable &middot; Savannah &middot; Nicholas</span>
     </div>
 
     <div class="team-grid">
@@ -1117,16 +1064,7 @@ h1,h2,h3 {
     <div class="footer-inner">
       <div>
         <div class="footer-logo">
-          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M24 30.3 L3 44 L45 44 Z" fill="#EE5A3C"/>
-            <path d="M24 30.3 L45 44 L24 3 Z" fill="#F4A92B"/>
-            <path d="M24 30.3 L24 3 L3 44 Z" fill="#16877A"/>
-            <circle cx="24" cy="30.3" r="4" fill="#F6EDDD"/>
-            <polygon points="24,3 3,44 45,44" fill="none" stroke="#2A2233" stroke-width="2.5" stroke-linejoin="round"/>
-            <line x1="24" y1="30.3" x2="24" y2="3"  stroke="#2A2233" stroke-width="1.5"/>
-            <line x1="24" y1="30.3" x2="3"  y2="44" stroke="#2A2233" stroke-width="1.5"/>
-            <line x1="24" y1="30.3" x2="45" y2="44" stroke="#2A2233" stroke-width="1.5"/>
-          </svg>
+          <img src="icons/tri-mark.svg" width="28" height="28" alt="" aria-hidden="true">
           Pure Imagination
         </div>
         <div class="footer-tagline">Seattle, WA &middot; Free, community-first theatre arts</div>
